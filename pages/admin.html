@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — ROYAL CHESS</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="adminGate" class="admin-login" style="display:none">
+    <div class="auth-card">
+      <h1>🔐 Admin kirish</h1>
+      <p class="sub">Faqat administratorlar uchun</p>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input class="input" id="admUser" required />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input class="input" id="admPass" type="password" required />
+        </div>
+        <button class="btn btn-gold" type="submit">Kirish</button>
+      </form>
+      <div class="auth-link" style="font-size:12px;margin-top:12px">Demo: admin / admin123</div>
+      <div class="auth-link"><a href="../index.html">← Bosh sahifaga</a></div>
+    </div>
+  </div>
+
+  <div id="adminPanel" class="admin-layout" style="display:none">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="brand">♛ ADMIN</div>
+      <button class="admin-nav-btn active" data-panel="dashboard">📊 Dashboard</button>
+      <button class="admin-nav-btn" data-panel="users">👥 Foydalanuvchilar</button>
+      <button class="admin-nav-btn" data-panel="games">🎮 O‘yinlar</button>
+      <button class="admin-nav-btn" data-panel="bot">🤖 Bot sozlamalari</button>
+      <button class="admin-nav-btn" data-panel="site">⚙️ Sayt sozlamalari</button>
+      <button class="admin-nav-btn" data-panel="messages">💬 Xabarlar</button>
+      <button class="admin-nav-btn" id="adminLogout" style="margin-top:auto;color:var(--red)">🚪 Chiqish</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1 id="adminTitle">Dashboard</h1>
+        <div>
+          <button class="icon-btn" id="themeToggle">🌙</button>
+          <button class="icon-btn hamburger" id="adminHam" style="display:none">☰</button>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <section class="admin-panel active" data-panel="dashboard">
+        <div class="stat-row">
+          <div class="stat-box"><strong id="dUsers">0</strong><span>Foydalanuvchilar</span></div>
+          <div class="stat-box"><strong id="dGames">0</strong><span>Jami o‘yinlar</span></div>
+          <div class="stat-box"><strong id="dWins">0</strong><span>G‘alabalar</span></div>
+          <div class="stat-box"><strong id="dDraws">0</strong><span>Duranglar</span></div>
+          <div class="stat-box"><strong id="dActive">0</strong><span>Faol foydalanuvchilar</span></div>
+        </div>
+        <div class="card">
+          <h3>So‘nggi o‘yinlar</h3>
+          <table class="admin-table" id="recentGamesTable">
+            <thead><tr><th>Sana</th><th>Rejim</th><th>Natija</th><th>Yurishlar</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Users -->
+      <section class="admin-panel" data-panel="users">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h3 style="margin:0">Foydalanuvchilar ro‘yxati</h3>
+            <button class="btn btn-outline" id="refreshUsers">🔄 Yangilash</button>
+          </div>
+          <table class="admin-table" id="usersTable">
+            <thead><tr><th>Username</th><th>Email</th><th>Rol</th><th>Holat</th><th>O‘yinlar</th><th>Amallar</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Games -->
+      <section class="admin-panel" data-panel="games">
+        <div class="card">
+          <h3>Barcha o‘yinlar</h3>
+          <table class="admin-table" id="gamesTable">
+            <thead><tr><th>#</th><th>Rejim</th><th>Natija</th><th>Yurishlar</th><th>Sana</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bot config -->
+      <section class="admin-panel" data-panel="bot">
+        <div class="card" style="max-width:500px">
+          <h3>Bot sozlamalari</h3>
+          <div class="form-group">
+            <label>Oson daraja chuqurligi</label>
+            <input class="input" id="botEasy" type="number" min="1" max="10" />
+          </div>
+          <div class="form-group">
+            <label>O‘rtacha daraja chuqurligi</label>
+            <input class="input" id="botMedium" type="number" min="1" max="10" />
+          </div>
+          <div class="form-group">
+            <label>Qiyin daraja chuqurligi</label>
+            <input class="input" id="botHard" type="number" min="1" max="10" />
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+            <input type="checkbox" id="botEnabled" /> <span>Bot yoqilgan</span>
+          </label>
+          <button class="btn btn-gold" id="saveBot">Saqlash</button>
+        </div>
+      </section>
+
+      <!-- Site config -->
+      <section class="admin-panel" data-panel="site">
+        <div class="card" style="max-width:500px">
+          <h3>Sayt sozlamalari</h3>
+          <div class="form-group">
+            <label>Sayt nomi</label>
+            <input class="input" id="siteName" />
+          </div>
+          <div class="form-group">
+            <label>E'lon (bosh sahifada ko‘rinadi)</label>
+            <textarea class="input" id="siteAnnouncement" rows="3"></textarea>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+            <input type="checkbox" id="maintenance" /> <span>Texnik xizmat rejimi</span>
+          </label>
+          <button class="btn btn-gold" id="saveSite">Saqlash</button>
+        </div>
+      </section>
+
+      <!-- Messages -->
+      <section class="admin-panel" data-panel="messages">
+        <div class="card">
+          <h3>Sayt xabarlari</h3>
+          <div class="form-group">
+            <label>Yangi xabar yuborish</label>
+            <textarea class="input" id="newMessage" rows="3"></textarea>
+          </div>
+          <button class="btn btn-gold" id="sendMessage">Yuborish</button>
+          <div id="messagesList" style="margin-top:20px"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/settings.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

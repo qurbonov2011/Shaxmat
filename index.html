@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROYAL CHESS — Shaxmat platformasi</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader-board">
+      <div class="loader-piece"></div>
+    </div>
+    <h2 class="loader-title">ROYAL CHESS</h2>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <header class="navbar glass" id="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">♛</span>
+      <span class="logo-text">ROYAL<em>CHESS</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="pages/game.html" data-i18n="nav_play">O‘yin</a>
+      <a href="pages/bot.html" data-i18n="nav_bot">Bot</a>
+      <a href="pages/history.html" data-i18n="nav_history">Tarix</a>
+      <a href="pages/profile.html" data-i18n="nav_profile">Profil</a>
+      <a href="pages/settings.html" data-i18n="nav_settings">Sozlamalar</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" title="Dark / Light">🌙</button>
+      <a href="pages/login.html" class="btn btn-ghost" id="loginBtn" data-i18n="nav_login">Kirish</a>
+      <a href="pages/register.html" class="btn btn-gold" id="registerBtn" data-i18n="nav_register">Ro‘yxatdan o‘tish</a>
+      <button class="icon-btn hamburger" id="hamburger">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge" data-i18n="hero_badge">♛ Premium shaxmat platformasi</span>
+        <h1 data-i18n="hero_title">SHAXMAT — BU AQL VA STRATEGIYA JANGI</h1>
+        <p data-i18n="hero_sub">
+          Kuchli shaxmat boti, qulay o‘yin muhiti, professional tahlil va
+          cheksiz o‘yin zavqi — barchasi bitta platformada.
+        </p>
+        <div class="hero-buttons">
+          <a href="pages/game.html" class="btn btn-gold btn-lg" data-i18n="hero_start">O‘yinni boshlash</a>
+          <a href="pages/bot.html" class="btn btn-outline btn-lg" data-i18n="hero_bot">Bot bilan o‘ynash</a>
+          <a href="pages/game.html?mode=local" class="btn btn-outline btn-lg" data-i18n="hero_local">Ikki kishilik o‘yin</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statGames">0</strong><span data-i18n="stat_games">O‘yinlar</span></div>
+          <div><strong id="statUsers">0</strong><span data-i18n="stat_users">O‘yinchilar</span></div>
+          <div><strong id="statMoves">0</strong><span data-i18n="stat_moves">Yurishlar</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2 class="section-title" data-i18n="features_title">Nima uchun ROYAL CHESS?</h2>
+      <div class="feature-grid">
+        <div class="feature-card glass">
+          <div class="feature-icon">♟</div>
+          <h3 data-i18n="f1_t">Qulay shaxmat taxtasi</h3>
+          <p data-i18n="f1_d">Aniq ko‘rinadigan taxta va donalar bilan qulay o‘yin tajribasi.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon">🤖</div>
+          <h3 data-i18n="f2_t">Kuchli Bot</h3>
+          <p data-i18n="f2_d">Stockfish asosidagi 3 darajali bot — Oson, O‘rtacha, Qiyin.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon">📊</div>
+          <h3 data-i18n="f4_t">Tahlil</h3>
+          <p data-i18n="f4_d">PGN eksport, FEN, yurishlar tarixi va batafsil statistika.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 ROYAL CHESS — <span data-i18n="footer_tag">Aql va strategiya</span></p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

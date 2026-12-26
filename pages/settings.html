@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sozlamalar — ROYAL CHESS</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar glass">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon">♛</span>
+      <span class="logo-text">ROYAL<em>CHESS</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Bosh sahifa</a>
+      <a href="game.html">O‘yin</a>
+      <a href="bot.html">Bot</a>
+      <a href="history.html">Tarix</a>
+      <a href="profile.html">Profil</a>
+      <a href="settings.html" class="active">Sozlamalar</a>
+    </nav>
+    <div class="nav-actions"><button class="icon-btn" id="themeToggle">🌙</button></div>
+  </header>
+
+  <div class="page-wrap">
+    <h1 class="page-title">Sozlamalar</h1>
+    <p class="page-sub">Platformani o‘zingizga moslab sozlang</p>
+
+    <div class="grid-cards">
+      <div class="card">
+        <h3>🎨 Ko‘rinish</h3>
+        <div class="form-group">
+          <label>Mavzu</label>
+          <select class="input" id="themeSelect">
+            <option value="dark">Dark mode</option>
+            <option value="light">Light mode</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Taxta dizayni</label>
+          <select class="input" id="boardTheme">
+            <option value="classic">Classic (Yog‘och)</option>
+            <option value="marble">Marble</option>
+            <option value="green">Green</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Donalar dizayni</label>
+          <select class="input" id="pieceSet">
+            <option value="classic">Classic</option>
+            <option value="marble">Marble</option>
+            <option value="neon">Neon</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎮 O‘yin</h3>
+        <label style="display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer">
+          <input type="checkbox" id="showLegal" /> <span>Yurishlarni ko‘rsatish</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer">
+          <input type="checkbox" id="soundToggle" /> <span>Ovozlar</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer">
+          <input type="checkbox" id="animToggle" /> <span>Animatsiyalar</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>🌐 Til</h3>
+        <div class="form-group">
+          <label>Tilni tanlang</label>
+          <select class="input" id="langSelect">
+            <option value="uz">O‘zbek</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💾 Ma'lumotlar</h3>
+        <button class="btn btn-outline" id="clearGames" style="width:100%;margin-bottom:10px">O‘yinlar tarixini o‘chirish</button>
+        <button class="btn btn-danger" id="resetAll" style="width:100%">Hammasini reset qilish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/settings.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      RoyalSettings.init();
+      const s = RoyalDB.settings.get();
+
+      document.getElementById('themeSelect').value = s.theme;
+      document.getElementById('boardTheme').value = s.boardTheme;
+      document.getElementById('pieceSet').value = s.pieceSet;
+      document.getElementById('showLegal').checked = s.showLegal;
+      document.getElementById('soundToggle').checked = s.sound;
+      document.getElementById('animToggle').checked = s.animations;
+      document.getElementById('langSelect').value = s.language;
+
+      function save() {
+        const ns = {
+          ...RoyalDB.settings.get(),
+          theme: document.getElementById('themeSelect').value,
+          boardTheme: document.getElementById('boardTheme').value,
+          pieceSet: document.getElementById('pieceSet').value,
+          showLegal: document.getElementById('showLegal').checked,
+          sound: document.getElementById('soundToggle').checked,
+          animations: document.getElementById('animToggle').checked,
+          language: document.getElementById('langSelect').value
+        };
+        RoyalDB.settings.set(ns);
+        RoyalSettings.applyTheme(ns.theme);
+        RoyalSettings.applyLanguage(ns.language);
+        window.showToast('Sozlamalar saqlandi', 'success');
+      }
+
+      ['themeSelect','boardTheme','pieceSet','showLegal','soundToggle','animToggle','langSelect']
+        .forEach(id => document.getElementById(id).addEventListener('change', save));
+
+      document.getElementById('clearGames').onclick = () => {
+        if (confirm('Barcha o‘yinlar tarixini o‘chirasizmi?')) {
+          RoyalDB.games.clear();
+          window.showToast('Tarix tozalandi', 'success');
+        }
+      };
+      document.getElementById('resetAll').onclick = () => {
+        if (confirm('Hamma ma\'lumotlarni o‘chirasizmi? (hisoblar ham)')) {
+          localStorage.clear();
+          location.reload();
+        }
+      };
+    });
+    window.showToast = (msg, type = '') => {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'toast show ' + type;
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove('show'), 2800);
+    };
+  </script>
+</body>
+</html>

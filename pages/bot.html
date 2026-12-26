@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot bilan o‘ynash — ROYAL CHESS</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/game.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar glass">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon">♛</span>
+      <span class="logo-text">ROYAL<em>CHESS</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">Bosh sahifa</a>
+      <a href="game.html">O‘yin</a>
+      <a href="bot.html" class="active">Bot</a>
+      <a href="history.html">Tarix</a>
+      <a href="profile.html">Profil</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <div class="game-layout">
+    <div class="board-area">
+      <div class="board-header">
+        <div class="turn-indicator" id="turnIndicator">
+          <span class="turn-dot white"></span>
+          <span>OQ DONALAR NAVBATI</span>
+        </div>
+      </div>
+      <div class="board-container">
+        <div class="board-2d" id="board2d"></div>
+        <div class="result-overlay" id="resultOverlay"></div>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="panel-card">
+        <h3>Bot darajasi</h3>
+        <div class="bot-levels">
+          <button class="btn btn-outline" data-bot-level="easy">OSON</button>
+          <button class="btn btn-gold active" data-bot-level="medium">O‘RTACHA</button>
+          <button class="btn btn-outline" data-bot-level="hard">QIYIN</button>
+        </div>
+      </div>
+      <div class="panel-card">
+        <h3>Dona rangi</h3>
+        <div class="color-choice">
+          <button class="btn btn-gold active" data-color="w">⬜ OQ</button>
+          <button class="btn btn-outline" data-color="b">⬛ QORA</button>
+        </div>
+      </div>
+      <div class="panel-card">
+        <h3>Yurishlar tarixi</h3>
+        <div class="move-list" id="moveList"></div>
+      </div>
+      <div class="panel-card">
+        <h3>Boshqaruv</h3>
+        <div class="controls">
+          <button class="btn btn-outline" id="btnRestart">Qayta boshlash</button>
+          <button class="btn btn-danger" id="btnResign">Taslim bo‘lish</button>
+          <button class="btn btn-outline" id="btnUndo">Yurishni bekor</button>
+          <button class="btn btn-green" id="btnBestMove">Eng yaxshi yurish</button>
+          <button class="btn btn-outline full" id="btnHint">Maslahat</button>
+        </div>
+        <div class="hint-box" id="hintBox"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/settings.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/chess-engine.js"></script>
+  <script src="../js/bot.js"></script>
+  <script src="../js/game.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      RoyalSettings.init();
+      RoyalAuth.updateNavbar();
+      RoyalGame.init({ mode: 'bot', playerColor: 'w', botLevel: 'medium' });
+      window.showToast = (msg, type = '') => {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.className = 'toast show ' + type;
+        clearTimeout(t._tid);
+        t._tid = setTimeout(() => t.classList.remove('show'), 2500);
+      };
+    });
+  </script>
+</body>
+</html>

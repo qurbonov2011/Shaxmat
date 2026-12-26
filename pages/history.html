@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O‘yinlar tarixi — ROYAL CHESS</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar glass">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon">♛</span>
+      <span class="logo-text">ROYAL<em>CHESS</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Bosh sahifa</a>
+      <a href="game.html">O‘yin</a>
+      <a href="bot.html">Bot</a>
+      <a href="history.html" class="active">Tarix</a>
+      <a href="profile.html">Profil</a>
+    </nav>
+    <div class="nav-actions"><button class="icon-btn" id="themeToggle">🌙</button></div>
+  </header>
+
+  <div class="page-wrap">
+    <h1 class="page-title">O‘yinlar tarixi</h1>
+    <p class="page-sub">Barcha o‘ynalgan o‘yinlar ro‘yxati</p>
+    <div id="historyList"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/settings.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      RoyalSettings.init();
+      const all = RoyalDB.games.all();
+      const container = document.getElementById('historyList');
+      if (!all.length) {
+        container.innerHTML = '<div class="card"><p style="color:var(--text-dim)">Hali o‘yinlar yo‘q. <a href="game.html" style="color:var(--gold)">Boshlang!</a></p></div>';
+        return;
+      }
+      container.innerHTML = all.map((g, i) => `
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div>
+              <strong>#${all.length - i}</strong> —
+              ${g.mode === 'bot' ? `🤖 Bot (${g.botLevel})` : '👥 Ikki kishi'}
+            </div>
+            <div style="color:${g.result==='draw'?'var(--gold)':g.result==='w'?'var(--green)':'var(--red)'}">
+              ${g.result === 'draw' ? 'Durang' : g.result === 'w' ? 'OQ G‘ALABA' : 'QORA G‘ALABA'}
+            </div>
+            <div style="color:var(--text-dim);font-size:13px">${new Date(g.date).toLocaleString()}</div>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--text-dim)">
+            Yurishlar: ${g.moves.length} — ${g.moves.slice(0, 12).join(' ')}${g.moves.length > 12 ? '...' : ''}
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-outline" onclick="exportPGN(${i})">PGN eksport</button>
+            <button class="btn btn-outline" onclick="copyFEN(${i})">FEN nusxalash</button>
+          </div>
+        </div>
+      `).join('');
+
+      window.exportPGN = (i) => {
+        const g = all[i];
+        const blob = new Blob([g.pgn || ''], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `royal-chess-game-${i}.pgn`;
+        a.click();
+      };
+      window.copyFEN = (i) => {
+        navigator.clipboard.writeText(all[i].fen);
+        window.showToast('FEN nusxalandi', 'success');
+      };
+    });
+    window.showToast = (msg, type = '') => {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'toast show ' + type;
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove('show'), 2800);
+    };
+  </script>
+</body>
+</html>

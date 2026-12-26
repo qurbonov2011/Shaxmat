@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil — ROYAL CHESS</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar glass">
+    <a href="../index.html" class="logo">
+      <span class="logo-icon">♛</span>
+      <span class="logo-text">ROYAL<em>CHESS</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Bosh sahifa</a>
+      <a href="game.html">O‘yin</a>
+      <a href="bot.html">Bot</a>
+      <a href="history.html">Tarix</a>
+      <a href="profile.html" class="active">Profil</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <div class="page-wrap" id="profileContent">
+    <h1 class="page-title" id="userName">Profil</h1>
+    <p class="page-sub" id="userEmail"></p>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/settings.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      RoyalSettings.init();
+      const u = RoyalAuth.current();
+      if (!u) { location.href = 'login.html'; return; }
+
+      const { games, wins, losses, draws } = u.stats;
+      const winRate = games ? Math.round((wins / games) * 100) : 0;
+
+      document.getElementById('userName').textContent = u.avatar + ' ' + u.username;
+      document.getElementById('userEmail').textContent = u.email;
+
+      const userGames = RoyalDB.games.byUser(u.id).slice(0, 20);
+
+      document.getElementById('profileContent').insertAdjacentHTML('beforeend', `
+        <div class="stat-row">
+          <div class="stat-box"><strong>${games}</strong><span>Jami o‘yinlar</span></div>
+          <div class="stat-box"><strong style="color:var(--green)">${wins}</strong><span>G‘alabalar</span></div>
+          <div class="stat-box"><strong style="color:var(--red)">${losses}</strong><span>Mag‘lubiyatlar</span></div>
+          <div class="stat-box"><strong>${draws}</strong><span>Duranglar</span></div>
+          <div class="stat-box"><strong>${winRate}%</strong><span>G‘alaba foizi</span></div>
+        </div>
+
+        <div class="card" style="margin-bottom:24px">
+          <h3>Profil sozlamalari</h3>
+          <div class="form-group">
+            <label>Avatar belgisi</label>
+            <select class="input" id="avatarSelect">
+              ${['♟','♞','♝','♜','♛','♚','👑','⚔️'].map(a =>
+                `<option ${a===u.avatar?'selected':''}>${a}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sevimli dona dizayni</label>
+            <select class="input" id="pieceSelect">
+              <option value="classic" ${u.favoritePiece==='classic'?'selected':''}>Classic</option>
+              <option value="marble" ${u.favoritePiece==='marble'?'selected':''}>Marble</option>
+              <option value="neon" ${u.favoritePiece==='neon'?'selected':''}>Neon</option>
+            </select>
+          </div>
+          <button class="btn btn-gold" id="saveProfileBtn">Saqlash</button>
+          <button class="btn btn-danger" id="logoutBtn" style="margin-left:8px">Chiqish</button>
+        </div>
+
+        <h2 class="section-title" style="text-align:left">So‘nggi o‘yinlar</h2>
+        <div class="card">
+          ${userGames.length ? userGames.map(g => `
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--glass-border)">
+              <span>${g.mode === 'bot' ? '🤖 Bot (' + g.botLevel + ')' : '👥 Ikki kishi'}</span>
+              <span style="color:${g.result==='w'?'var(--green)':g.result==='draw'?'var(--gold)':'var(--red)'}">
+                ${g.result === 'draw' ? 'Durang' : g.result === 'w' ? 'Oq g‘alaba' : 'Qora g‘alaba'}
+              </span>
+              <span style="color:var(--text-dim)">${(g.moves||[]).length} yurish</span>
+              <span style="color:var(--text-dim)">${new Date(g.date).toLocaleDateString()}</span>
+            </div>
+          `).join('') : '<p style="color:var(--text-dim)">Hali o‘yinlar yo‘q</p>'}
+        </div>
+      `);
+
+      document.getElementById('saveProfileBtn').onclick = () => {
+        const avatar = document.getElementById('avatarSelect').value;
+        const favoritePiece = document.getElementById('pieceSelect').value;
+        RoyalDB.users.update(u.id, { avatar, favoritePiece });
+        window.showToast('Profil saqlandi', 'success');
+        setTimeout(() => location.reload(), 600);
+      };
+      document.getElementById('logoutBtn').onclick = () => {
+        RoyalAuth.logout();
+        location.href = '../index.html';
+      };
+    });
+    window.showToast = (msg, type = '') => {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = 'toast show ' + type;
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove('show'), 2800);
+    };
+  </script>
+</body>
+</html>
